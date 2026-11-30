@@ -3,7 +3,7 @@ import React from 'react';
 import { useAuth } from '../Components/Context/AuthContext';
 import { useChild } from '../Components/Context/useChild';
 import { useLanguage } from '../Components/Context/LanguageContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FaUser } from 'react-icons/fa';
 import { FaBookOpen } from 'react-icons/fa6';
 import { IoMusicalNotes } from 'react-icons/io5';
@@ -94,9 +94,12 @@ const Home = () => {
                 <button className="start-learning-btn" onClick={handleStartLearning}>
                   {text.start} <MdKeyboardArrowRight />
                 </button>
-                <Link to="/app/profiles">
-                  <button className="manage-profiles-btn">{text.change}</button>
-                </Link>
+<button
+                  className="manage-profiles-btn"
+                  onClick={() => navigate('/app/profiles')}
+                >
+                  {text.change}
+                </button>
               </div>
             </div>
           ) : (
@@ -109,9 +112,12 @@ const Home = () => {
                   <h3>{text.noProfile}</h3><p>{text.create}</p>
                 </div>
               </div>
-              <Link to="/app/profiles">
-                <button className="manage-btn">{text.manage}</button>
-              </Link>
+              <button
+                className="manage-btn"
+                onClick={() => navigate('/app/profiles')}
+              >
+                {text.manage}
+              </button>
             </div>
           )}
         </div>
@@ -129,9 +135,9 @@ const Home = () => {
               <i className="Micon">{module.icon}</i>
               <h3>{module.name}</h3>
               <p>{module.description}</p>
-              <Link to={module.link}>
-                <button>{text.explore} <MdKeyboardArrowRight /></button>
-              </Link>
+              <button onClick={() => navigate(module.link)}>
+                  {text.explore} <MdKeyboardArrowRight />
+                </button>
             </div>
           ))}
         </div>

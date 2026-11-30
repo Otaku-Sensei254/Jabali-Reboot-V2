@@ -1,10 +1,10 @@
 // src/pages/Games.jsx
 import React, { useState, useEffect, useCallback } from "react";
 import { useChild } from "../Components/Context/useChild";
-import { FaClock, FaTrophy, FaRedo, FaHome } from "react-icons/fa";
+import { FaClock, FaTrophy, FaRedo, FaHome, FaBrain, FaPuzzlePiece, FaPalette, FaVolumeUp, FaShapes, FaSmile, FaKeyboard, FaCalculator, FaDog, FaCat, FaFish, FaHorse, FaCrow, FaFrog, FaSpider, FaDove, FaPlay, FaCircle, FaSquare, FaStar, FaHeart, FaGem, FaLeaf, FaTree, FaCar } from "react-icons/fa";
 import "../styles/games.css";
 
-const ALL_SYMBOLS = ["🐶", "🐱", "🐰", "🐻", "🐼", "🐯", "🦁", "🐮"];
+const ALL_SYMBOLS = [FaDog, FaCat, FaFish, FaHorse, FaCrow, FaFrog, FaSpider, FaDove];
 
 const getNumberOfCardsForLevel = (level) => {
   switch (level.toLowerCase()) {
@@ -25,7 +25,7 @@ const Games = () => {
       id: "memory",
       title: "Memory Match",
       description: "Find matching pairs of cards",
-      icon: "🧠",
+      icon: FaBrain,
       color: "var(--primary)",
       difficulty: "Easy",
       skills: ["Memory", "Focus", "Visual Recognition"],
@@ -36,7 +36,7 @@ const Games = () => {
       id: "puzzle",
       title: "Shape Puzzle",
       description: "Drag and drop shapes to complete pictures",
-      icon: "🧩",
+      icon: FaPuzzlePiece,
       color: "var(--success)",
       difficulty: "Easy",
       skills: ["Problem Solving", "Fine Motor", "Spatial Awareness"],
@@ -47,7 +47,7 @@ const Games = () => {
       id: "coloring",
       title: "Color Therapy",
       description: "Relaxing coloring activities",
-      icon: "🎨",
+      icon: FaPalette,
       color: "var(--pink)",
       difficulty: "Very Easy",
       skills: ["Creativity", "Calming", "Fine Motor"],
@@ -58,7 +58,7 @@ const Games = () => {
       id: "sounds",
       title: "Sound Match",
       description: "Match sounds to pictures",
-      icon: "🔊",
+      icon: FaVolumeUp,
       color: "var(--warning)",
       difficulty: "Medium",
       skills: ["Auditory Processing", "Memory", "Focus"],
@@ -69,7 +69,7 @@ const Games = () => {
       id: "patterns",
       title: "Pattern Play",
       description: "Complete colorful patterns",
-      icon: "🔵",
+      icon: FaShapes,
       color: "var(--info)",
       difficulty: "Medium",
       skills: ["Logic", "Pattern Recognition", "Visual Processing"],
@@ -80,7 +80,7 @@ const Games = () => {
       id: "emotions",
       title: "Emotion Match",
       description: "Identify and match emotions",
-      icon: "😊",
+      icon: FaSmile,
       color: "var(--purple)",
       difficulty: "Very Easy",
       skills: ["Emotional Intelligence", "Social Skills", "Empathy"],
@@ -91,7 +91,7 @@ const Games = () => {
       id: "letters",
       title: "Alphabet Fun",
       description: "Learn letters through play and sound!",
-      icon: "🔤",
+      icon: FaKeyboard,
       color: "var(--teal)",
       difficulty: "Easy",
       skills: ["Language", "Focus", "Memory"],
@@ -102,7 +102,7 @@ const Games = () => {
       id: "numbers",
       title: "Number Match",
       description: "Learn numbers with colorful visuals!",
-      icon: "🔢",
+      icon: FaCalculator,
       color: "var(--yellow)",
       difficulty: "Easy",
       skills: ["Counting", "Math", "Memory"],
@@ -143,7 +143,7 @@ const Games = () => {
         </button>
         <div className="game-info">
           <h1>
-            {game.icon} {game.title}
+            <game.icon aria-hidden="true" /> {game.title}
           </h1>
           <p>{game.description}</p>
         </div>
@@ -239,7 +239,7 @@ const Games = () => {
             style={{ "--game-color": game.color }}
           >
             <div className="game-icon" style={{ backgroundColor: game.color }}>
-              {game.icon}
+            <game.icon aria-hidden="true" />
             </div>
             <div className="game-content">
               <h3>{game.title}</h3>
@@ -275,8 +275,6 @@ const MemoryMatchGame = () => {
   const [moves, setMoves] = useState(0);
   const [gameComplete, setGameComplete] = useState(false);
 
-  // master emoji set
-
   // Get level from selected child, default to "mild" if no child selected
   const level = selectedChild?.supportLevel || "mild";
 
@@ -289,7 +287,7 @@ const MemoryMatchGame = () => {
 
     const gameCards = [...symbols, ...symbols]
       .sort(() => Math.random() - 0.5)
-      .map((symbol, index) => ({ id: index, symbol, flipped: false }));
+      .map((Icon, index) => ({ id: index, Icon, symbol: Icon, flipped: false }));
 
     setCards(gameCards);
     setFlipped([]);
@@ -367,7 +365,7 @@ const MemoryMatchGame = () => {
             onClick={() => handleCardClick(card.id)}
           >
             <div className="card-front">?</div>
-            <div className="card-back">{card.symbol}</div>
+            <div className="card-back"><card.Icon aria-hidden="true" /></div>
           </div>
         ))}
       </div>
@@ -376,7 +374,7 @@ const MemoryMatchGame = () => {
         <div className="game-complete">
           <FaTrophy className="trophy-icon" />
           <h2>
-            🎉 Congratulations{selectedChild ? ` ${selectedChild.name}` : ""}!
+            Congratulations{selectedChild ? `, ${selectedChild.name}` : ""}!
           </h2>
           <p>
             You completed the {level} level in {moves} moves!
@@ -393,12 +391,12 @@ const MemoryMatchGame = () => {
 // ==================== Shape Puzzle Game ====================
 const ShapePuzzleGame = () => {
   const [puzzles, setPuzzles] = useState([
-    { id: 1, shape: "🔺", position: "A", correctPosition: "A1" },
-    { id: 2, shape: "🔵", position: "A3", correctPosition: "A2" },
-    { id: 3, shape: "🟦", position: "A1", correctPosition: "A3" },
-    { id: 4, shape: "⭐", position: "B3", correctPosition: "B1" },
-    { id: 5, shape: "❤️", position: "B2", correctPosition: "B2" },
-    { id: 6, shape: "🔶", position: "B1", correctPosition: "B3" },
+    { id: 1, shape: FaPlay, position: "A", correctPosition: "A1" },
+    { id: 2, shape: FaCircle, position: "A3", correctPosition: "A2" },
+    { id: 3, shape: FaSquare, position: "A1", correctPosition: "A3" },
+    { id: 4, shape: FaStar, position: "B3", correctPosition: "B1" },
+    { id: 5, shape: FaHeart, position: "B2", correctPosition: "B2" },
+    { id: 6, shape: FaGem, position: "B1", correctPosition: "B3" },
   ]);
 
   const handleDragStart = (e, puzzleId) =>
@@ -426,7 +424,7 @@ const ShapePuzzleGame = () => {
               onDrop={(e) => handleDrop(e, pos)}
               onDragOver={handleDragOver}
             >
-              {puzzles.find((p) => p.position === pos)?.shape}
+              {(() => { const Shape = puzzles.find((p) => p.position === pos)?.shape; return Shape ? <Shape aria-hidden="true" /> : null; })()}
             </div>
           ))}
         </div>
@@ -438,12 +436,12 @@ const ShapePuzzleGame = () => {
               draggable
               onDragStart={(e) => handleDragStart(e, p.id)}
             >
-              {p.shape}
+              <p.shape aria-hidden="true" />
             </div>
           ))}
         </div>
       </div>
-      {checkCompletion() && <h3>Great job! Puzzle complete! 🎉</h3>}
+      {checkCompletion() && <h3>Great job! Puzzle complete!</h3>}
     </div>
   );
 };
@@ -454,12 +452,12 @@ const ColoringGame = () => {
   const [currentImage, setCurrentImage] = useState("butterfly");
 
   const coloringPages = {
-    butterfly: "🦋",
-    flower: "🌺",
-    tree: "🌳",
-    house: "🏠",
-    car: "🚗",
-    fish: "🐠",
+    butterfly: FaLeaf,
+    flower: FaStar,
+    tree: FaTree,
+    house: FaHome,
+    car: FaCar,
+    fish: FaFish,
   };
   const colors = [
     "#FF6B6B",
@@ -494,7 +492,7 @@ const ColoringGame = () => {
         <div className="image-selector">
           <h4>Choose a picture:</h4>
           <div className="image-options">
-            {Object.entries(coloringPages).map(([key, emoji]) => (
+            {Object.entries(coloringPages).map(([key, Icon]) => (
               <button
                 key={key}
                 className={`image-option ${
@@ -502,7 +500,7 @@ const ColoringGame = () => {
                 }`}
                 onClick={() => setCurrentImage(key)}
               >
-                {emoji}
+                <Icon aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -518,7 +516,7 @@ const ColoringGame = () => {
             filter: `drop-shadow(0 0 10px ${selectedColor}40)`,
           }}
         >
-          {coloringPages[currentImage]}
+          {React.createElement(coloringPages[currentImage], { 'aria-hidden': true })}
         </div>
         <p className="coloring-hint">
           Click different colors to change the picture color!
@@ -532,30 +530,30 @@ const ColoringGame = () => {
 // ==================== Coming soon Games ====================
 const SoundMatchGame = () => (
   <div className="game-placeholder">
-    <h2>Sound Match Game Coming Soon! 🎵</h2>
+    <h2>Sound Match Game Coming Soon</h2>
   </div>
 );
 const PatternGame = () => (
   <div className="game-placeholder">
-    <h2>Pattern Play Coming Soon! 🔄</h2>
+    <h2>Pattern Play Coming Soon</h2>
   </div>
 );
 const EmotionGame = () => (
   <div className="game-placeholder">
-    <h2>Emotion Match Coming Soon! 😊</h2>
+    <h2>Emotion Match Coming Soon</h2>
   </div>
 );
 const AlphabetPlay = () => {
   return (
     <div className="game-placeholder">
-      <h2>Alphabet Play Coming Soon! 🔤</h2>
+      <h2>Alphabet Play Coming Soon</h2>
     </div>
   );
 };
 const MathGames = () => {
   return (
     <div className="game-placeholder">
-      <h2>Math Games Coming Soon! 🔢</h2>
+      <h2>Math Games Coming Soon</h2>
     </div>
   );
 };

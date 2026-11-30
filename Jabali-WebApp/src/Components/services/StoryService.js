@@ -1,5 +1,6 @@
 // src/Components/services/StoryService.js
 import storiesData from '../../Assets/stories/stories.json';
+import fallbackCover from '../../Assets/stories.png';
 
 const API_BASE = '/api/books';
 const PAGE_SIZE = 2000;
@@ -278,8 +279,8 @@ export const fetchChildrenBooks = async () => {
             description: story.description,
             age_range: story.age_range,
             category: story.category,
-            thumbnail: story.thumbnail,
-            formats: { 'image/jpeg': story.thumbnail },
+            thumbnail: fallbackCover,
+            formats: {},
             bookshelves: [],
             subjects: [],
             authorNames: 'Jabali Original',

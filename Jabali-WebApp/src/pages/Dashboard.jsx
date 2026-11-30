@@ -1,6 +1,7 @@
 // src/pages/Dashboard.jsx
 import React, { useState, useContext } from 'react';
 import { ChildContext } from '../Components/Context/ChildContext';
+import { useAuth } from '../Components/Context/AuthContext';
 import { 
   FaChartLine, 
   FaGamepad, 
@@ -10,6 +11,7 @@ import {
   FaStar, 
   FaTrophy,
   FaChild,
+  FaLock,
   
 } from 'react-icons/fa';
 import { IoMdTrendingUp } from "react-icons/io";
@@ -17,6 +19,7 @@ import '../styles/dashboard.css';
 
 const Dashboard = () => {
   const { childProfiles, selectedChild, setSelectedChild } = useContext(ChildContext);
+  const { isLoggedIn, openAuthModal } = useAuth();
   const [timeRange, setTimeRange] = useState('week'); // week, month, all
   const [activeTab, setActiveTab] = useState('overview');
 
@@ -55,10 +58,10 @@ const Dashboard = () => {
       ]
     },
     achievements: [
-      { id: 1, title: 'Memory Master', description: 'Completed Memory Match 5 times', icon: '🏆', earned: true },
-      { id: 2, title: 'Music Lover', description: 'Listened to 10 different tracks', icon: '🎵', earned: true },
-      { id: 3, title: 'Puzzle Pro', description: 'Solved 10 puzzles', icon: '🧩', earned: false },
-      { id: 4, title: 'Focus Champion', description: 'Focused for 30 minutes straight', icon: '🎯', earned: false }
+      { id: 1, title: 'Memory Master', description: 'Completed Memory Match 5 times', icon: FaTrophy, earned: true },
+      { id: 2, title: 'Music Lover', description: 'Listened to 10 different tracks', icon: FaMusic, earned: true },
+      { id: 3, title: 'Puzzle Pro', description: 'Solved 10 puzzles', icon: FaGamepad, earned: false },
+      { id: 4, title: 'Focus Champion', description: 'Focused for 30 minutes straight', icon: FaStar, earned: false }
     ]
   });
 
@@ -80,6 +83,26 @@ const Dashboard = () => {
     if (percentage >= 60) return 'var(--warning)';
     return 'var(--error)';
   };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="dashboard-container">
+        <div className="no-profiles-dashboard">
+          <div className="no-profiles-icon">
+            <FaChild />
+          </div>
+          <h2>Sign in to view progress</h2>
+          <p>Create an account or sign in to track your child's learning journey.</p>
+          <button
+            className="create-profile-btn"
+            onClick={() => openAuthModal('signup')}
+          >
+            Sign In / Create Account
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!selectedChild && childProfiles.length > 0) {
     setSelectedChild(childProfiles[0]);
@@ -396,7 +419,7 @@ const Dashboard = () => {
                 className={`achievement-card ${achievement.earned ? 'earned' : 'locked'}`}
               >
                 <div className="achievement-icon">
-                  {achievement.earned ? achievement.icon : '🔒'}
+                  {achievement.earned ? <achievement.icon aria-hidden="true" /> : <FaLock aria-label="Locked" />}
                 </div>
                 <div className="achievement-info">
                   <h4>{achievement.title}</h4>

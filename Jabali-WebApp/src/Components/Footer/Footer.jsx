@@ -149,7 +149,7 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div style={styles.bottom}>
         <p>© {new Date().getFullYear()} Jabali App. All rights reserved.</p>
-        <p>Made with ❤️ to support every child’s journey.</p>
+        <p>Supporting every child’s journey.</p>
       </div>
     </footer>
   );

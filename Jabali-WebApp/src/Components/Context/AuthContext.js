@@ -1,5 +1,5 @@
 // src/Components/Context/AuthContext.js
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { authAPI } from '../services/api';
 import api from '../services/api';
 
@@ -22,6 +22,33 @@ export const AuthProvider = ({ children }) => {
   const [activePage, setActivePage] = useState('home');
   const [loading, setLoading] = useState(true);
 
+  // Auth modal (login / register prompt)
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState('signin');
+  const pendingActionRef = useRef(null);
+
+  const openAuthModal = useCallback((mode = 'signin') => {
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    pendingActionRef.current = null;
+    setAuthModalOpen(false);
+  }, []);
+
+  // Returns true when already authenticated; otherwise opens the modal
+  // and stashes the action to run once the user signs in.
+  const requireAuth = useCallback((action) => {
+    if (isLoggedIn) {
+      if (typeof action === 'function') action();
+      return true;
+    }
+    pendingActionRef.current = typeof action === 'function' ? action : null;
+    openAuthModal('signin');
+    return false;
+  }, [isLoggedIn, openAuthModal]);
+
   const validateToken = useCallback(async (token) => {
     try {
       // Make a lightweight API call to verify token is valid
@@ -36,7 +63,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const token = localStorage.getItem('jabali_token');
       const stored = localStorage.getItem('jabali_auth');
-      
+
       if (token && stored) {
         const parsed = JSON.parse(stored);
         if (parsed && typeof parsed === 'object') {
@@ -68,13 +95,30 @@ export const AuthProvider = ({ children }) => {
     restoreAuth();
   }, [restoreAuth]);
 
+  // Open the sign-in modal when any API call reports an auth failure.
+  useEffect(() => {
+    const handler = () => {
+      // Credentials were cleared by the interceptor; sync React state so
+      // the app no longer behaves as "logged in" with an invalid token.
+      pendingActionRef.current = null;
+      setIsLoggedIn(false);
+      setUserRole('');
+      setUserName('');
+      setUserEmail('');
+      setUserId('');
+      openAuthModal('signin');
+    };
+    window.addEventListener('jabali:unauthorized', handler);
+    return () => window.removeEventListener('jabali:unauthorized', handler);
+  }, [openAuthModal]);
+
   const login = async (email, password, role, fullName = '', isRegister = false) => {
     try {
       const endpoint = isRegister ? authAPI.register : authAPI.login;
       const response = await endpoint({ email, password, role, fullName });
-      
+
       const { token, user } = response.data;
-      
+
       localStorage.setItem('jabali_token', token);
       localStorage.setItem('jabali_auth', JSON.stringify({
         isLoggedIn: true,
@@ -83,13 +127,18 @@ export const AuthProvider = ({ children }) => {
         userEmail: user.email,
         userId: user.id,
       }));
-      
+
       setIsLoggedIn(true);
       setUserRole(user.role);
       setUserName(user.fullName.split(' ')[0]);
       setUserEmail(user.email);
       setUserId(user.id);
-      
+
+      // Resume the action that triggered the auth prompt (sign-in or registration).
+      const pending = pendingActionRef.current;
+      pendingActionRef.current = null;
+      if (pending) pending();
+
       return { success: true };
     } catch (error) {
       console.error('Auth error:', error);
@@ -101,6 +150,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('jabali_token');
     localStorage.removeItem('jabali_auth');
+    pendingActionRef.current = null;
     setIsLoggedIn(false);
     setUserRole('');
     setUserName('');
@@ -126,6 +176,11 @@ export const AuthProvider = ({ children }) => {
       logout,
       loading,
       getDefaultName,
+      authModalOpen,
+      authModalMode,
+      openAuthModal,
+      closeAuthModal,
+      requireAuth,
     }}>
       {children}
     </AuthContext.Provider>

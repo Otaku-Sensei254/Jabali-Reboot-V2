@@ -21,8 +21,9 @@ api.interceptors.response.use(
     if (error.response?.status === 401 || error.response?.status === 403) {
       localStorage.removeItem('jabali_token');
       localStorage.removeItem('jabali_auth');
+      // Prompt the app to open the auth modal instead of hard-redirecting.
       if (window.location.pathname !== '/auth') {
-        window.location.href = '/auth';
+        window.dispatchEvent(new CustomEvent('jabali:unauthorized'));
       }
     }
     return Promise.reject(error);

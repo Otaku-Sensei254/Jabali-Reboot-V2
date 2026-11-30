@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FaArrowLeft, FaArrowRight, FaPlay, FaPause, FaStop } from 'react-icons/fa';
+import { FiHeadphones } from 'react-icons/fi';
 
 const normalizeParagraphs = (text) => {
   if (!text) return [];
@@ -133,7 +134,7 @@ const ReaderPage = ({
         <div className="narrator-dock">
           <div className="narrator-topline">
             <div className="narrator-title">
-              <div className="narrator-icon">🤖</div>
+              <div className="narrator-icon"><FiHeadphones aria-hidden="true" /></div>
               <div>
                 <strong>AI Narrator</strong>
                 <p>Kid Voice · Calm pacing</p>

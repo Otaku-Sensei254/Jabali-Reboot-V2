@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { HiEye, HiEyeOff } from "react-icons/hi";
 import "./Auth.css";
 
 const SignUpForm = ({ onLogin }) => {
@@ -8,6 +9,7 @@ const SignUpForm = ({ onLogin }) => {
     password: "",
     role: "parent"
   });
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -60,16 +62,28 @@ const SignUpForm = ({ onLogin }) => {
 
       <div className="form-group">
         <label htmlFor="signupPassword" className="form-label">Password</label>
-        <input
-          id="signupPassword"
-          name="password"
-          type="password"
-          placeholder="Create a secure password"
-          value={formData.password}
-          onChange={handleChange}
-          className="form-input"
-          required
-        />
+        <div className="password-wrapper">
+          <input
+            id="signupPassword"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Create a secure password"
+            value={formData.password}
+            onChange={handleChange}
+            className="form-input"
+            required
+          />
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            title={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <HiEyeOff /> : <HiEye />}
+          </button>
+        </div>
       </div>
 
       <div className="form-group">

@@ -120,8 +120,10 @@ const StoryBook = () => {
                     <h2>Interactive Storybooks</h2>
                     <p>Pick a story, settle in, and enjoy a soft, book-style reading experience with read-aloud support.</p>
                 </div>
-                <img className="storybook-hero-image" src={storiesIllustration} alt="Storybook illustration" />
-                <img className="storybook-hero-image mobile" src={mobileStoriesIllustration} alt="Storybook illustration" />
+                <div className="storybook-hero-image-wrap">
+                    <img className="storybook-hero-image" src={storiesIllustration} alt="Storybook illustration" />
+                    <img className="storybook-hero-image mobile" src={mobileStoriesIllustration} alt="Storybook illustration" />
+                </div>
             </section>
 
             {error && <div className="error-message">{error}</div>}

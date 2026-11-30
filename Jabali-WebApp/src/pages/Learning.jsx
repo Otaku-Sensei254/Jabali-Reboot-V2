@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useChild } from '../Components/Context/useChild';
 import { FaPlay, FaClock, FaBook, FaFilter, FaYoutube, FaSpinner } from 'react-icons/fa';
+import { FaHashtag, FaComments, FaUsers, FaEye, FaLeaf, FaBookOpen, FaFlask } from 'react-icons/fa';
 // import { MdOndemandVideo } from 'react-icons/md';
 import { getMultipleVideoDetails, getVideoDetails } from '../Components/services/YTservice';
 import StoryBook from '../Components/StoryBook/StoryBook';
@@ -26,14 +27,14 @@ const Learning = () => {
 
   const categories = [
     { id: 'all', name: 'All Categories' },
-    { id: 'math', name: 'Math', icon: '🔢' },
-    { id: 'communication', name: 'Communication', icon: '💬' },
-    { id: 'social', name: 'Social Skills', icon: '👥' },
-    { id: 'visual', name: 'Visual Learning', icon: '👀' },
-    { id: 'nature', name: 'Nature', icon: '🌿' },
-    { id: 'language', name: 'Language', icon: '📚' },
-    { id: 'science', name: 'Science', icon: '🔬' },
-    { id: 'stories', name: 'Interactive Stories', icon: '📖' }
+    { id: 'math', name: 'Math', icon: <FaHashtag /> },
+    { id: 'communication', name: 'Communication', icon: <FaComments /> },
+    { id: 'social', name: 'Social Skills', icon: <FaUsers /> },
+    { id: 'visual', name: 'Visual Learning', icon: <FaEye /> },
+    { id: 'nature', name: 'Nature', icon: <FaLeaf /> },
+    { id: 'language', name: 'Language', icon: <FaBookOpen /> },
+    { id: 'science', name: 'Science', icon: <FaFlask /> },
+    { id: 'stories', name: 'Interactive Stories', icon: <FaBook /> }
   ];
 
   // Base module data with YouTube video IDs only
@@ -281,7 +282,7 @@ const Learning = () => {
           >
             {categories.map(category => (
               <option key={category.id} value={category.id}>
-                {category.icon} {category.name}
+                {category.name}
               </option>
             ))}
           </select>

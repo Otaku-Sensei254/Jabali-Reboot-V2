@@ -5,9 +5,7 @@
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(121, 134, 203, 0.12), transparent 22%),
-    linear-gradient(135deg, var(--bg) 0%, var(--bg-secondary) 100%);
+  background: var(--bg);
 }
 
 .auth-loading-screen {
@@ -25,7 +23,7 @@
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  background: linear-gradient(180deg, var(--sidebar-bg) 0%, #232845 100%);
+  background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-surface) 100%);
   display: flex;
   flex-direction: column;
   z-index: 100;
@@ -62,7 +60,22 @@
   color: white;
   font-weight: 900;
   font-size: 1.1rem;
-  box-shadow: 0 10px 24px rgba(121, 134, 203, 0.28);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.sidebar-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sidebar-child-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .sidebar-brand-name {
@@ -131,9 +144,9 @@
 }
 
 .sidebar-link.active {
-  background: linear-gradient(90deg, rgba(121, 134, 203, 0.95), rgba(128, 203, 196, 0.9));
+  background: rgba(255, 255, 255, 0.12);
   color: white;
-  box-shadow: 0 10px 24px rgba(121, 134, 203, 0.24);
+  box-shadow: inset 3px 0 0 var(--secondary);
 }
 
 .sidebar-link-icon {
@@ -223,7 +236,7 @@
   top: 0;
   z-index: 90;
   height: var(--topbar-height);
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--surface-overlay);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -231,10 +244,6 @@
   padding: 0 1.6rem;
   gap: 1rem;
   box-shadow: var(--shadow-xs);
-}
-
-[data-theme='dark'] .app-topbar {
-  background: rgba(31, 34, 53, 0.84);
 }
 
 .hamburger-btn {
@@ -275,7 +284,7 @@
   align-items: center;
   gap: 0.35rem;
   background: var(--primary-alpha);
-  border: 1px solid rgba(121, 134, 203, 0.18);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
   color: var(--primary-dark);
   padding: 0.4rem 0.85rem;
   border-radius: 999px;

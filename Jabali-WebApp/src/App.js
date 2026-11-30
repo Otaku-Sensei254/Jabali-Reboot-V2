@@ -10,20 +10,13 @@ import Profiles from './pages/Profiles';
 import Dashboard from './pages/Dashboard';
 import Games from './pages/Games';
 import AuthPage from './Components/Auth/AuthPage';
+import AuthModal from './Components/Auth/AuthModal';
 import Sidebar from './Components/Sidebar/Sidebar';
 import Topbar from './Components/Topbar/Topbar';
-import { AuthProvider, useAuth } from './Components/Context/AuthContext';
+import { AuthProvider } from './Components/Context/AuthContext';
 import { ThemeProvider, useTheme } from './Components/Context/ThemeContext';
 import { LanguageProvider } from './Components/Context/LanguageContext';
 import { ChildProvider } from './Components/Context/ChildContext';
-
-const ProtectedRoute = ({ children }) => {
-  const { isLoggedIn, loading } = useAuth();
-  if (loading) {
-    return <div className="auth-loading-screen">Restoring your session…</div>;
-  }
-  return isLoggedIn ? children : <Navigate to="/auth" replace />;
-};
 
 const AppShell = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -43,6 +36,7 @@ const AppShell = () => {
           <Outlet />
         </main>
       </div>
+      <AuthModal />
     </div>
   );
 };
@@ -58,11 +52,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/app',
-    element: (
-      <ProtectedRoute>
-        <AppShell />
-      </ProtectedRoute>
-    ),
+    element: <AppShell />,
     children: [
       { index: true, element: <Home /> },
       { path: 'dashboard', element: <Dashboard /> },
@@ -72,7 +62,7 @@ const router = createBrowserRouter([
       { path: 'games', element: <Games /> },
     ],
   },
-  { path: '*', element: <Navigate to="/auth" replace /> },
+  { path: '*', element: <Navigate to="/app" replace /> },
 ]);
 
 function App() {

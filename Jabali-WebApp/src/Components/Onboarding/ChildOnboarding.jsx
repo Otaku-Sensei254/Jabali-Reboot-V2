@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useChild } from '../Context/useChild';
 import { useLanguage } from '../Context/LanguageContext';
+import { FiSun, FiVolume2, FiUsers, FiMousePointer, FiUser, FiHeart, FiStar, FiEye } from 'react-icons/fi';
 import './ChildOnboarding.css';
 
 const sensoryOptions = [
-  { id: 'brightLight', label: 'Bright lights', icon: '☀️' },
-  { id: 'loudSounds', label: 'Loud sounds', icon: '🔊' },
-  { id: 'busySpaces', label: 'Busy spaces', icon: '👥' },
-  { id: 'unexpectedTouch', label: 'Unexpected touch', icon: '🫳' },
+  { id: 'brightLight', label: 'Bright lights', icon: FiSun },
+  { id: 'loudSounds', label: 'Loud sounds', icon: FiVolume2 },
+  { id: 'busySpaces', label: 'Busy spaces', icon: FiUsers },
+  { id: 'unexpectedTouch', label: 'Unexpected touch', icon: FiMousePointer },
 ];
 
 const regulationOptions = [
@@ -110,7 +111,7 @@ const ChildOnboarding = ({ onComplete }) => {
         <p className="onboarding-step">{text.step} {step} {text.of} 4</p>
 
         {step === 1 && <>
-          <span className="onboarding-emoji">👋</span>
+          <span className="onboarding-icon"><FiUser aria-hidden="true" /></span>
           <h1 id="onboarding-title">{text.basicsTitle}</h1>
           <p>{text.basicsBody}</p>
           <div className="onboarding-fields">
@@ -125,15 +126,15 @@ const ChildOnboarding = ({ onComplete }) => {
         </>}
 
         {step === 2 && <>
-          <span className="onboarding-emoji">🌿</span>
+          <span className="onboarding-icon"><FiEye aria-hidden="true" /></span>
           <h1 id="onboarding-title">{text.sensoryTitle}</h1><p>{text.sensoryBody}</p>
           <div className="onboarding-options sensory-options">
-            {sensoryOptions.map((option) => <button type="button" key={option.id} onClick={() => toggleValue('sensoryNeeds', option.id)} className={form.sensoryNeeds.includes(option.id) ? 'selected' : ''}><span>{option.icon}</span>{optionText?.[option.id] || option.label}</button>)}
+            {sensoryOptions.map((option) => { const Icon = option.icon; return <button type="button" key={option.id} onClick={() => toggleValue('sensoryNeeds', option.id)} className={form.sensoryNeeds.includes(option.id) ? 'selected' : ''}><span><Icon aria-hidden="true" /></span>{optionText?.[option.id] || option.label}</button>; })}
           </div>
         </>}
 
         {step === 3 && <>
-          <span className="onboarding-emoji">💛</span>
+          <span className="onboarding-icon"><FiHeart aria-hidden="true" /></span>
           <h1 id="onboarding-title">{text.regulationTitle}</h1><p>{text.regulationBody}</p>
           <div className="onboarding-options">
             {regulationOptions.map((option, index) => <button type="button" key={option} onClick={() => toggleValue('regulationNeeds', option)} className={form.regulationNeeds.includes(option) ? 'selected' : ''}>{optionText?.regulation[index] || option}</button>)}
@@ -141,7 +142,7 @@ const ChildOnboarding = ({ onComplete }) => {
         </>}
 
         {step === 4 && <>
-          <span className="onboarding-emoji">✨</span>
+          <span className="onboarding-icon"><FiStar aria-hidden="true" /></span>
           <h1 id="onboarding-title">{isSwahili ? `Mtoto wako ${form.name || ''} anapenda nini?` : `What does ${form.name || 'your child'} enjoy?`}</h1><p>{text.interestsBody}</p><h2>{text.interests}</h2>
           <div className="onboarding-options compact-options">
             {interestOptions.map((option, index) => <button type="button" key={option} onClick={() => toggleValue('interests', option)} className={form.interests.includes(option) ? 'selected' : ''}>{optionText?.interests[index] || option}</button>)}

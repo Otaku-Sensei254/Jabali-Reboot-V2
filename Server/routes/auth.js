@@ -17,16 +17,17 @@ router.post('/register', async (req, res) => {
     const { email, password, fullName, role } = req.body;
 
     if (!email || !password || !fullName || !role) {
-      return res.status(400).json({ error: 'All fields are required' });
+      return res.status(400).json({ error: 'Invalid request' });
     }
 
     if (!['parent', 'caregiver'].includes(role)) {
-      return res.status(400).json({ error: 'Invalid role' });
+      return res.status(400).json({ error: 'Invalid request' });
     }
 
     const existingUser = await findByEmail(email);
     if (existingUser) {
-      return res.status(409).json({ error: 'Email already registered' });
+      // Generic message + 400 to avoid revealing whether an email is registered.
+      return res.status(400).json({ error: 'User already registered' });
     }
 
     const user = await create({ email, password, fullName, role });
@@ -38,7 +39,7 @@ router.post('/register', async (req, res) => {
     });
   } catch (err) {
     console.error('Registration error:', err);
-    res.status(500).json({ error: 'Registration failed' });
+    res.status(500).json({ error: 'Authentication failed' });
   }
 });
 
@@ -47,7 +48,7 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({ error: 'Email and password required' });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     const user = await findByEmail(email);
@@ -68,7 +69,7 @@ router.post('/login', async (req, res) => {
     });
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ error: 'Login failed' });
+    res.status(500).json({ error: 'Authentication failed' });
   }
 });
 

@@ -8,7 +8,7 @@ import { FaLock, FaUserPlus } from "react-icons/fa";
 
 const Profiles = () => {
   const { childProfiles, addChild, removeChild, loading } = useContext(ChildContext);
-  const { isLoggedIn, user } = useAuth();
+  const { isLoggedIn, user, openAuthModal } = useAuth();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -73,16 +73,16 @@ const Profiles = () => {
           <div className="login-benefits">
             <h3>With an account you can:</h3>
             <ul>
-              <li>✅ Create personalized child profiles</li>
-              <li>✅ Track learning progress</li>
-              <li>✅ Save favorite activities</li>
-              <li>✅ Access across multiple devices</li>
-              <li>✅ Keep data secure and private</li>
+              <li>Create personalized child profiles</li>
+              <li>Track learning progress</li>
+              <li>Save favorite activities</li>
+              <li>Access across multiple devices</li>
+              <li>Keep data secure and private</li>
             </ul>
           </div>
-          <button 
+          <button
             className="auth-redirect-btn"
-            onClick={() => window.location.href = '/auth'}
+            onClick={() => openAuthModal('signup')}
           >
             <FaUserPlus />
             Create Account or Sign In

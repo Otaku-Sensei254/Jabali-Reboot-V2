@@ -14,21 +14,9 @@ export const useTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState('light');
 
-  // Load saved theme from localStorage and apply class
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('jabali-theme') || 'light';
-    setTheme(savedTheme);
-    document.body.setAttribute('data-theme', savedTheme);
-    applyThemeVariables(savedTheme);
-  }, []);
-
-  // Function to toggle and persist the theme
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('jabali-theme', newTheme);
-    applyThemeVariables(newTheme);
+  const applyThemeAttributes = (themeName) => {
+    document.documentElement.setAttribute('data-theme', themeName);
+    document.body.setAttribute('data-theme', themeName);
   };
 
   // Apply the themeConfig colors as CSS variables
@@ -41,12 +29,29 @@ export const ThemeProvider = ({ children }) => {
       // Also map camelCase to kebab-case (e.g., textSecondary -> text-secondary)
       const kebabKey = key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
       root.style.setProperty(`--${kebabKey}`, value);
-      
+
       // Safety alias: text -> foreground
       if (key === 'text') {
         root.style.setProperty('--foreground', value);
       }
     });
+  };
+
+  // Load saved theme from localStorage and apply attributes + variables
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('jabali-theme') || 'light';
+    setTheme(savedTheme);
+    applyThemeAttributes(savedTheme);
+    applyThemeVariables(savedTheme);
+  }, []);
+
+  // Function to toggle and persist the theme
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    applyThemeAttributes(newTheme);
+    localStorage.setItem('jabali-theme', newTheme);
+    applyThemeVariables(newTheme);
   };
 
   const currentTheme = themeConfig[theme];

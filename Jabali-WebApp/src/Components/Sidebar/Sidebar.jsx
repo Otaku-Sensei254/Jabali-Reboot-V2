@@ -13,6 +13,7 @@ import {
   FiUsers,
   FiLogOut,
   FiX,
+  FiUser,
 } from 'react-icons/fi';
 
 const navSections = [
@@ -36,7 +37,7 @@ const navSections = [
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { pathname } = useLocation();
-  const { userName, logout } = useAuth();
+  const { userName, logout, isLoggedIn, openAuthModal } = useAuth();
   const { selectedChild } = useChild();
   const { language } = useLanguage();
   const isSwahili = language === 'sw';
@@ -53,7 +54,11 @@ const Sidebar = ({ isOpen, onClose }) => {
   };
 
   const handleLogout = () => {
-    logout();
+    if (isLoggedIn) {
+      logout();
+    } else {
+      openAuthModal('signin');
+    }
     onClose();
   };
 
@@ -73,7 +78,13 @@ const Sidebar = ({ isOpen, onClose }) => {
         {/* ─ Header ─ */}
         <div className="sidebar-header">
           <Link to="/app" className="sidebar-brand" onClick={onClose}>
-            <div className="sidebar-logo">J</div>
+            <div className="sidebar-logo">
+              <img
+                src={`${process.env.PUBLIC_URL}/jab.jpeg`}
+                alt="Jabali logo"
+                className="sidebar-logo-img"
+              />
+            </div>
             <span className="sidebar-brand-name">Jabali</span>
           </Link>
           <button
@@ -112,7 +123,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             onClick={handleLogout}
           >
             <span className="sidebar-link-icon"><FiLogOut /></span>
-            {translations.signOut}
+            {isLoggedIn ? translations.signOut : (isSwahili ? 'Ingia' : 'Sign In')}
           </button>
           <div className="sidebar-user">
             <div className="sidebar-avatar">{getInitial()}</div>
@@ -121,7 +132,13 @@ const Sidebar = ({ isOpen, onClose }) => {
                 {userName || translations.guest}
               </div>
               <div className="sidebar-user-role truncate">
-                {selectedChild ? `👶 ${selectedChild.name}` : translations.noChild}
+                {selectedChild ? (
+                  <span className="sidebar-child-pill">
+                    <FiUser size={12} /> {selectedChild.name}
+                  </span>
+                ) : (
+                  translations.noChild
+                )}
               </div>
             </div>
           </div>

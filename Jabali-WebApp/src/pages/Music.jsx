@@ -1,6 +1,7 @@
 // src/pages/Music.jsx
 import React, { useState, useRef, useEffect } from 'react';
 import { useChild } from '../Components/Context/useChild';
+import { useAuth } from '../Components/Context/AuthContext';
 import { 
   FaPlay, 
   FaPause, 
@@ -15,9 +16,11 @@ import {
 } from 'react-icons/fa';
 import { GiViolin, GiPianoKeys, GiHarp } from 'react-icons/gi';
 import { IoMdLeaf } from 'react-icons/io';
+import { FaMoon, FaBullseye, FaSmile, FaWater, FaCloudRain, FaTree, FaStar } from 'react-icons/fa';
 import '../styles/music.css';
 const Music = () => {
   const { selectedChild } = useChild();
+  const { requireAuth } = useAuth();
   const [currentTrack, setCurrentTrack] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.7);
@@ -32,12 +35,12 @@ const Music = () => {
 
   // Music categories and moods
   const moods = [
-    { id: 'all', name: 'All Moods', icon: '🎵', color: 'var(--primary)' },
-    { id: 'calm', name: 'Calm & Peaceful', icon: '😌', color: 'var(--success)' },
-    { id: 'sleep', name: 'Sleep & Relax', icon: '😴', color: 'var(--info)' },
-    { id: 'focus', name: 'Focus & Study', icon: '🎯', color: 'var(--warning)' },
-    { id: 'happy', name: 'Happy & Playful', icon: '😊', color: 'var(--pink)' },
-    { id: 'nature', name: 'Nature Sounds', icon: '🌿', color: 'var(--teal)' }
+    { id: 'all', name: 'All Moods', icon: <FaMusic />, color: 'var(--primary)' },
+    { id: 'calm', name: 'Calm & Peaceful', icon: <IoMdLeaf />, color: 'var(--success)' },
+    { id: 'sleep', name: 'Sleep & Relax', icon: <FaMoon />, color: 'var(--info)' },
+    { id: 'focus', name: 'Focus & Study', icon: <FaBullseye />, color: 'var(--warning)' },
+    { id: 'happy', name: 'Happy & Playful', icon: <FaSmile />, color: 'var(--pink)' },
+    { id: 'nature', name: 'Nature Sounds', icon: <FaTree />, color: 'var(--teal)' }
   ];
 
   // Soothing music tracks for children - using your local audio files
@@ -50,7 +53,7 @@ const Music = () => {
       mood: "sleep",
       category: "lullaby",
       audioUrl: "/audio/twinkle.mp3",
-      coverArt: "🎵",
+      coverArt: <FaMusic />,
       color: "var(--red)",
       description: "Gentle piano version of the classic lullaby",
       bpm: 60,
@@ -64,7 +67,7 @@ const Music = () => {
       mood: "calm",
       category: "nature",
       audioUrl: "/audio/waves.mp3",
-      coverArt: "🌊",
+      coverArt: <FaWater />,
       color: "var(--teal)",
       description: "Soothing ocean waves for relaxation",
       bpm: 50,
@@ -78,7 +81,7 @@ const Music = () => {
       mood: "focus",
       category: "classical",
       audioUrl: "/audio/moonlight.mp3",
-      coverArt: "🌙",
+      coverArt: <FaMoon />,
       color: "var(--blue)",
       description: "Calming classical piece for concentration",
       bpm: 65,
@@ -92,7 +95,7 @@ const Music = () => {
       mood: "nature",
       category: "nature",
       audioUrl: "/audio/forest.mp3",
-      coverArt: "🌲",
+      coverArt: <FaTree />,
       color: "var(--green)",
       description: "Gentle forest sounds with bird songs",
       bpm: 55,
@@ -106,7 +109,7 @@ const Music = () => {
       mood: "sleep",
       category: "lullaby",
       audioUrl: "/audio/lullaby.mp3",
-      coverArt: "🎶",
+      coverArt: <GiViolin />,
       color: "var(--yellow)",
       description: "Soothing violin and piano lullaby",
       bpm: 58,
@@ -120,7 +123,7 @@ const Music = () => {
       mood: "calm",
       category: "ambient",
       audioUrl: "/audio/harp2.mp3",
-      coverArt: "✨",
+      coverArt: <FaStar />,
       color: "var(--purple)",
       description: "Ethereal harp music for deep relaxation",
       bpm: 62,
@@ -134,7 +137,7 @@ const Music = () => {
       mood: "calm",
       category: "nature",
       audioUrl: "/audio/rain.mp3",
-      coverArt: "🌧️",
+      coverArt: <FaCloudRain />,
       color: "var(--indigo)",
       description: "Gentle rainfall for meditation and sleep",
       bpm: 48,
@@ -148,7 +151,7 @@ const Music = () => {
       mood: "happy",
       category: "children",
       audioUrl: "/audio/hype.mp3",
-      coverArt: "🎪",
+      coverArt: <FaMusic />,
       color: "var(--pink)",
       description: "Playful melody for happy moments",
       bpm: 85,
@@ -264,14 +267,16 @@ const Music = () => {
   // Toggle favorite
   const toggleFavorite = (trackId, e) => {
     e.stopPropagation();
-    setFavorites(prev => {
-      const newFavorites = new Set(prev);
-      if (newFavorites.has(trackId)) {
-        newFavorites.delete(trackId);
-      } else {
-        newFavorites.add(trackId);
-      }
-      return newFavorites;
+    requireAuth(() => {
+      setFavorites(prev => {
+        const newFavorites = new Set(prev);
+        if (newFavorites.has(trackId)) {
+          newFavorites.delete(trackId);
+        } else {
+          newFavorites.add(trackId);
+        }
+        return newFavorites;
+      });
     });
   };
 
@@ -309,7 +314,7 @@ const Music = () => {
   // Get mood icon
   const getMoodIcon = (moodId) => {
     const mood = moods.find(m => m.id === moodId);
-    return mood ? mood.icon : '🎵';
+    return mood ? mood.icon : <FaMusic />;
   };
 
   return (
@@ -407,7 +412,7 @@ const Music = () => {
                 <span className="duration">
                   <FaMusic /> {track.duration}
                 </span>
-                <span className="bpm">♫ {track.bpm} BPM</span>
+                <span className="bpm"><FaMusic aria-hidden="true" /> {track.bpm} BPM</span>
               </div>
 
               <div className="track-tags">
@@ -519,7 +524,7 @@ const Music = () => {
       {/* Quick Play Sections */}
       <div className="quick-sections">
         <div className="section">
-          <h3>🌙 Bedtime Lullabies</h3>
+          <h3><FaMoon aria-hidden="true" /> Bedtime Lullabies</h3>
           <div className="quick-tracks">
             {musicTracks
               .filter(track => track.mood === 'sleep')
@@ -543,7 +548,7 @@ const Music = () => {
         </div>
 
         <div className="section">
-          <h3>🎯 Focus & Study</h3>
+          <h3><FaBullseye aria-hidden="true" /> Focus &amp; Study</h3>
           <div className="quick-tracks">
             {musicTracks
               .filter(track => track.mood === 'focus')
